@@ -15,6 +15,7 @@ jobs:
       - run: sh .github/scripts/prepare-linux.sh
       - run: ./fplinux dependencies update alpine --apply
       - run: sed -i 's/e7d84c228dc6e6850cd9c3eeb58daa7a409911954380c6d491661770b90904a5f5935e99dabbfbbfdf272d21a81390f3302dd0584d5a1ee0e47db98c6205ad04/4e6b6b3703b629e660c2bfc9f6f7ddb4f70069b9220472df3fc8e7da05634f41bd30219c516d02f1f58773c938fb07caf9fcf28e4b4aebe39ad2e8bef7349592/' sources.lock.toml
+      - run: sed -i 's/062d5e1a298c0e378eeefcc67dddba6fd4d6be10a683511c849ec59c17fb7414/32384d31d4296f483d9c52e0b4ec490f9242af1ed1a3069889e807b0f08d4b8e/' sources.lock.toml
       - run: ./fplinux setup nokia-ta1618 --host windows
       - run: ./fplinux doctor
       - run: ./fplinux package --target nokia-ta1618 --host windows --output-directory out
