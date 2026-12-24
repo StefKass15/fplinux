@@ -1,0 +1,24 @@
+name: Nokia build
+on: workflow_dispatch
+permissions:
+  contents: read
+env:
+  FPLINUX_DATA_DIR: ${{ github.workspace }}/.data
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: sh .github/scripts/prepare-linux.sh
+      - run: ./fplinux dependencies update alpine --apply
+      - run: ./fplinux setup nokia-ta1618 --host windows
+      - run: ./fplinux doctor
+      - run: ./fplinux package --target nokia-ta1618 --host windows --output-directory out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nokia-zip
+          path: out/*
+          if-no-files-found: error
