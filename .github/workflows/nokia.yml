@@ -14,6 +14,7 @@ jobs:
           python-version: "3.14"
       - run: sh .github/scripts/prepare-linux.sh
       - run: ./fplinux dependencies update alpine --apply
+      - run: sed -i 's/e7d84c228dc6e6850cd9c3eeb58daa7a409911954380c6d491661770b90904a5f5935e99dabbfbbfdf272d21a81390f3302dd0584d5a1ee0e47db98c6205ad04/a8dea6b6013850afca5b3052bf78467afc417141cf1c6ed72fb0d90cadd0986177e43f0f3b96570e31d724856e03947533d0654324380b7a00c289b8cd42112d/' sources.lock.toml
       - run: ./fplinux setup nokia-ta1618 --host windows
       - run: ./fplinux doctor
       - run: ./fplinux package --target nokia-ta1618 --host windows --output-directory out
