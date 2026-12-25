@@ -16,7 +16,8 @@ jobs:
       - run: ./fplinux dependencies update alpine --apply
       - run: sed -i 's|archive/xkeyboard-config-2.49/xkeyboard-config-xkeyboard-config-2.49|archive/2ec770a0085bf776de749e185ca40e50213fb21f/xkeyboard-config-2ec770a0085bf776de749e185ca40e50213fb21f|' sources.lock.toml
       - run: sed -i 's/062d5e1a298c0e378eeefcc67dddba6fd4d6be10a683511c849ec59c17fb7414/32384d31d4296f483d9c52e0b4ec490f9242af1ed1a3069889e807b0f08d4b8e/' sources.lock.toml
-      - run: ./fplinux setup nokia-ta1618 --host windows
+      - run: sed -i 's|ftp.gnu.org/gnu|mirrors.kernel.org/gnu|g' sources.lock.toml
+      - run: for i in 1 2 3; do ./fplinux setup nokia-ta1618 --host windows && break || sleep 15; done
       - run: ./fplinux doctor
       - run: ./fplinux package --target nokia-ta1618 --host windows --output-directory out
       - uses: actions/upload-artifact@v4
